@@ -10,10 +10,10 @@ const portfolioData = {
     languages: ["Tamil (Native)", "English (Fluent)", "Hindi (Basic)"]
   },
 
-  socials: [
-    { name: "GitHub", url: "https://github.com/HarshiniBaiP", icon: "github" },
+   socials: [
+    { name: "GitHub", url: "https://github.com", icon: "github" },
     { name: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
-    { name: "Email", url: "mailto:santhabaisadasivam13@gmail.com", icon: "mail" }
+    { name: "Email", url: "https://google.com", icon: "mail" },
     // Add more anytime:
     // { name: "LeetCode", url: "https://leetcode.com", icon: "code" },
     // { name: "HackerRank", url: "https://hackerrank.com", icon: "terminal" },

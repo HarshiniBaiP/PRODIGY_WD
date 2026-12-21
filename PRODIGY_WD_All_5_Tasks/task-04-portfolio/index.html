@@ -1,2 +1,117 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Personal portfolio website"><title>Harshini Bai — Portfolio</title><link rel="stylesheet" href="style.css"></head><body><header class="header"><nav class="nav wrap"><a class="logo" href="#home">HB<span>.</span></a><button class="menu" aria-label="Toggle menu">☰</button><div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact" class="nav-button">Contact me</a></div></nav></header><main><section class="hero wrap" id="home"><div><p class="eyebrow">HELLO, WORLD! I'M</p><h1>Harshini Bai<br><span>Developer in progress.</span></h1><p class="intro">I'm learning to build thoughtful, accessible and responsive experiences for the web. Welcome to my portfolio.</p><a class="button" href="#projects">Explore my work ↓</a></div><div class="portrait" aria-label="Decorative initials illustration"><div class="portrait-circle">HB</div><span class="float float-a">HTML</span><span class="float float-b">CSS</span><span class="float float-c">JS</span></div></section><section class="section about" id="about"><div class="wrap two"><div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br>Creative by choice.</h2></div><p class="body-copy">I'm an aspiring web developer currently building my skills through hands-on projects. I enjoy turning ideas into clean interfaces, solving problems and learning something new with every line of code.</p></div></section><section class="section wrap" id="skills"><p class="eyebrow">WHAT I'M LEARNING</p><h2>My toolkit</h2><div class="skills"><div>HTML5 <span>Structure</span></div><div>CSS3 <span>Design & layout</span></div><div>JavaScript <span>Interactivity</span></div><div>GitHub <span>Version control</span></div><div>Responsive UI <span>Mobile-first</span></div></div></section><section class="section projects" id="projects"><div class="wrap"><p class="eyebrow">SELECTED PRACTICE</p><h2>Projects I'm building</h2><div class="project-grid"><article><small>01 / LANDING PAGE</small><h3>Responsive Landing Page</h3><p>A responsive page with interactive navigation and modern layouts.</p><span>HTML · CSS · JS</span></article><article><small>02 / TIME</small><h3>Stopwatch App</h3><p>A precise timer with pause, reset and lap recording features.</p><span>HTML · CSS · JS</span></article><article><small>03 / GAME</small><h3>Tic-Tac-Toe</h3><p>A two-player game with win detection and score tracking.</p><span>HTML · CSS · JS</span></article></div></div></section><section class="section wrap contact" id="contact"><p class="eyebrow">LET'S CONNECT</p><h2>Have an idea or opportunity?</h2><p class="body-copy">I'd love to hear from you. Replace this sample email with your preferred contact address.</p><a class="button" href="mailto:your.email@example.com">your.email@example.com ↗</a></section></main><footer class="footer wrap"><span>© <span id="year"></span> Harshini Bai</span><a href="#home">Back to top ↑</a></footer><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshini Bai P | Portfolio</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Harshini<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Internships</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero container">
+      <div class="badge" id="availabilityBadge"></div>
+      <h1>Hi, I'm <span class="gradient-text" id="heroName"></span></h1>
+      <p class="tagline" id="heroTagline"></p>
+      <p class="bio" id="heroBio"></p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="social-row" id="heroSocials"></div>
+    </section>
+
+    <!-- About & Languages -->
+    <section id="about" class="section container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>Final-year Electronics and Communication Engineering student at Panimalar Engineering College (2026) blending hardware intuition with software quality. I specialize in <strong>Software Testing</strong>, <strong>Core Java</strong>, <strong>Python</strong>, and crafting user-centered interfaces in <strong>Figma</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Quick Highlights</h3>
+          <ul class="clean-list" id="quickHighlights"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internships -->
+    <section id="experience" class="section container">
+      <h2 class="section-title">Internship Experience</h2>
+      <div class="timeline" id="experienceList"></div>
+    </section>
+
+    <!-- Projects with Filter Tabs -->
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="filter-bar" id="projectFilters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Web & UI/UX">Web & UI/UX</button>
+          <button class="filter-btn" data-filter="Software & Python">Software & Python</button>
+          <button class="filter-btn" data-filter="IoT & Hardware">IoT & Hardware</button>
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section container">
+      <h2 class="section-title">Technical & Core Skills</h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="section container">
+      <div class="edu-cert-grid">
+        <div>
+          <h2 class="section-title">Education</h2>
+          <div class="stack" id="educationList"></div>
+        </div>
+        <div>
+          <h2 class="section-title">Certifications</h2>
+          <div class="card">
+            <ul class="cert-list" id="certList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <h2>Let's Connect</h2>
+        <p>Interested in collaborating or hiring for Software Testing, Development, or UI/UX roles? Reach out anytime.</p>
+        <div class="contact-details" id="contactDetails"></div>
+        <div class="social-row center" id="footerSocials"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Harshini Bai P. Built with clean code & curiosity.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

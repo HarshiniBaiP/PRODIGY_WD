@@ -95,12 +95,13 @@ document.addEventListener("DOMContentLoaded", () => {
     .map(cert => `<li>${cert}</li>`)
     .join("");
 
-  // Contact Details
+    // Contact Details
   document.getElementById("contactDetails").innerHTML = `
-    <span>📧 <a href="mailto:${profile.email}">${profile.email}</a></span>
+    <span>📧 <a href="https://google.com{encodeURIComponent(profile.email)}" target="_blank" rel="noopener">${profile.email}</a></span>
     <span>📞 <a href="tel:${profile.phone.replace(/\s+/g, '')}">${profile.phone}</a></span>
     <span>📍 ${profile.location}</span>
   `;
+
 
   // Mobile Menu Toggle
   const menuToggle = document.getElementById("menuToggle");

@@ -14,10 +14,6 @@ const portfolioData = {
     { name: "GitHub", url: "https://github.com/HarshiniBaiP", icon: "github" },
     { name: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
     { name: "Email", url: "mailto:harshini.2k98@gmail.com", icon: "mail" }
-    // Add more anytime:
-    // { name: "LeetCode", url: "https://leetcode.com", icon: "code" },
-    // { name: "HackerRank", url: "https://hackerrank.com", icon: "terminal" },
-    // { name: "Figma", url: "https://figma.com", icon: "figma" }
   ],
 
   experience: [

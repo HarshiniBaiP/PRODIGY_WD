@@ -26,7 +26,6 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
     <section id="home" class="hero container">
       <div class="badge" id="availabilityBadge"></div>
       <h1>Hi, I'm <span class="gradient-text" id="heroName"></span></h1>
@@ -39,7 +38,6 @@
       <div class="social-row" id="heroSocials"></div>
     </section>
 
-    <!-- About & Languages -->
     <section id="about" class="section container">
       <h2 class="section-title">About Me</h2>
       <div class="about-grid">
@@ -54,13 +52,11 @@
       </div>
     </section>
 
-    <!-- Internships -->
     <section id="experience" class="section container">
       <h2 class="section-title">Internship Experience</h2>
       <div class="timeline" id="experienceList"></div>
     </section>
 
-    <!-- Projects with Filter Tabs -->
     <section id="projects" class="section container">
       <div class="section-header">
         <h2 class="section-title">Featured Projects</h2>
@@ -74,13 +70,11 @@
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
-    <!-- Skills -->
     <section id="skills" class="section container">
       <h2 class="section-title">Technical & Core Skills</h2>
       <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
-    <!-- Education & Certifications -->
     <section id="education" class="section container">
       <div class="edu-cert-grid">
         <div>
@@ -96,7 +90,6 @@
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact" class="section container">
       <div class="contact-card">
         <h2>Let's Connect</h2>
@@ -110,6 +103,44 @@
   <footer class="footer">
     <p>© <span id="year"></span> Harshini Bai P. Built with clean code & curiosity.</p>
   </footer>
+
+  <!-- Floating Edit Button & Drawer -->
+  <button id="editModeBtn" class="edit-fab" title="Edit Portfolio">✏️ Edit</button>
+
+  <div id="editDrawer" class="edit-drawer hidden">
+    <div class="edit-drawer-header">
+      <h3>Edit Portfolio</h3>
+      <button id="closeDrawerBtn" aria-label="Close">✕</button>
+    </div>
+    <p class="edit-hint">Click directly on your <strong>Name, Tagline, Bio, Email, or Phone</strong> on the page to edit them, or add new items below.</p>
+
+    <div class="edit-group">
+      <h4>Add New Project</h4>
+      <input type="text" id="newProjTitle" placeholder="Project Title" />
+      <select id="newProjCat">
+        <option value="Web & UI/UX">Web & UI/UX</option>
+        <option value="Software & Python">Software & Python</option>
+        <option value="IoT & Hardware">IoT & Hardware</option>
+      </select>
+      <input type="text" id="newProjTech" placeholder="Tech (comma separated: HTML, CSS, JS)" />
+      <textarea id="newProjDesc" rows="2" placeholder="Short description"></textarea>
+      <input type="url" id="newProjGithub" placeholder="GitHub URL (optional)" />
+      <input type="url" id="newProjLive" placeholder="Live Demo URL (optional)" />
+      <button id="addProjBtn" class="btn btn-primary full-btn">+ Add Project</button>
+    </div>
+
+    <div class="edit-group">
+      <h4>Add Social / Coding Link</h4>
+      <input type="text" id="newSocialName" placeholder="Platform (e.g. LeetCode, HackerRank)" />
+      <input type="url" id="newSocialUrl" placeholder="Profile URL (https://...)" />
+      <button id="addSocialBtn" class="btn btn-outline full-btn">+ Add Link</button>
+    </div>
+
+    <div class="edit-actions">
+      <button id="downloadDataBtn" class="btn btn-primary full-btn">⬇️ Download Updated data.js</button>
+      <button id="resetDataBtn" class="btn btn-outline full-btn">↺ Reset to Default</button>
+    </div>
+  </div>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

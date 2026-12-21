@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const savedData = localStorage.getItem("harshiniPortfolioData");
-  const activeData = savedData ? JSON.parse(savedData) : structuredClone(portfolioData);
-  const { profile, socials, experience, projects, skills, education, certifications } = activeData;
+  const { profile, socials, experience, projects, skills, education, certifications } = portfolioData;
 
   // Profile & Hero
   document.getElementById("availabilityBadge").textContent = `✨ ${profile.availability}`;
@@ -98,14 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
     .join("");
 
   // Contact Details
-  const renderContact = () => {
-    document.getElementById("contactDetails").innerHTML = `
-      <span>📧 <a id="contactEmail" href="mailto:${profile.email}">${profile.email}</a></span>
-      <span>📞 <a id="contactPhone" href="tel:${profile.phone.replace(/\s+/g, '')}">${profile.phone}</a></span>
-      <span>📍 ${profile.location}</span>
-    `;
-  };
-  renderContact();
+  document.getElementById("contactDetails").innerHTML = `
+    <span>📧 <a href="mailto:${profile.email}">${profile.email}</a></span>
+    <span>📞 <a href="tel:${profile.phone.replace(/\s+/g, '')}">${profile.phone}</a></span>
+    <span>📍 ${profile.location}</span>
+  `;
 
   // Mobile Menu Toggle
   const menuToggle = document.getElementById("menuToggle");
@@ -114,88 +109,4 @@ document.addEventListener("DOMContentLoaded", () => {
   navLinks.querySelectorAll("a").forEach(link =>
     link.addEventListener("click", () => navLinks.classList.remove("open"))
   );
-
-  // On-Page Edit Mode Controls
-  const editBtn = document.getElementById("editModeBtn");
-  const editDrawer = document.getElementById("editDrawer");
-  const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-  const editableIds = ["heroName", "heroTagline", "heroBio", "contactEmail", "contactPhone"];
-
-  const saveToBrowser = () => {
-    activeData.profile.name = document.getElementById("heroName").textContent.trim();
-    activeData.profile.tagline = document.getElementById("heroTagline").textContent.trim();
-    activeData.profile.bio = document.getElementById("heroBio").textContent.trim();
-    activeData.profile.email = document.getElementById("contactEmail").textContent.trim();
-    activeData.profile.phone = document.getElementById("contactPhone").textContent.trim();
-    localStorage.setItem("harshiniPortfolioData", JSON.stringify(activeData));
-  };
-
-  editBtn.addEventListener("click", () => {
-    editDrawer.classList.remove("hidden");
-    editableIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.contentEditable = "true";
-        el.addEventListener("input", saveToBrowser);
-      }
-    });
-  });
-
-  closeDrawerBtn.addEventListener("click", () => {
-    editDrawer.classList.add("hidden");
-    editableIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.contentEditable = "false";
-    });
-    renderContact();
-  });
-
-  // Add New Project on Page
-  document.getElementById("addProjBtn").addEventListener("click", () => {
-    const title = document.getElementById("newProjTitle").value.trim();
-    if (!title) return;
-    activeData.projects.unshift({
-      title,
-      category: document.getElementById("newProjCat").value,
-      tech: document.getElementById("newProjTech").value.split(",").map(t => t.trim()).filter(Boolean),
-      description: document.getElementById("newProjDesc").value.trim(),
-      github: document.getElementById("newProjGithub").value.trim(),
-      live: document.getElementById("newProjLive").value.trim()
-    });
-    saveToBrowser();
-    renderProjects();
-    ["newProjTitle", "newProjTech", "newProjDesc", "newProjGithub", "newProjLive"].forEach(id => {
-      document.getElementById(id).value = "";
-    });
-  });
-
-  // Add New Social Link on Page
-  document.getElementById("addSocialBtn").addEventListener("click", () => {
-    const name = document.getElementById("newSocialName").value.trim();
-    const url = document.getElementById("newSocialUrl").value.trim();
-    if (!name || !url) return;
-    activeData.socials.push({ name, url, icon: "link" });
-    saveToBrowser();
-    renderSocials("heroSocials");
-    renderSocials("footerSocials");
-    document.getElementById("newSocialName").value = "";
-    document.getElementById("newSocialUrl").value = "";
-  });
-
-  // Download updated data.js
-  document.getElementById("downloadDataBtn").addEventListener("click", () => {
-    saveToBrowser();
-    const fileContent = `const portfolioData = ${JSON.stringify(activeData, null, 2)};\n`;
-    const blob = new Blob([fileContent], { type: "application/javascript" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "data.js";
-    a.click();
-  });
-
-  // Reset to original data.js
-  document.getElementById("resetDataBtn").addEventListener("click", () => {
-    localStorage.removeItem("harshiniPortfolioData");
-    location.reload();
-  });
 });

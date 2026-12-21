@@ -4,7 +4,7 @@ const portfolioData = {
     tagline: "Software Testing • Java & Python Developer • UI/UX & IoT Enthusiast",
     bio: "Analytical Electronics and Communication Engineering student (2026) with strong foundations in Core Java, Python, Manual Testing, SQL, and UI/UX design using Figma. Passionate about building reliable software, intuitive interfaces, and smart hardware-software solutions.",
     location: "Chennai / Arakkonam, India",
-    email: "harshini.2k98@gmail.com",
+    email: "santhabaisadasivam13@gmail.com",
     phone: "+91 7418553346",
     availability: "Open to Software Testing, Java/Python Development & UI/UX Roles",
     languages: ["Tamil (Native)", "English (Fluent)", "Hindi (Basic)"]
@@ -13,7 +13,7 @@ const portfolioData = {
   socials: [
     { name: "GitHub", url: "https://github.com/HarshiniBaiP", icon: "github" },
     { name: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
-    { name: "Email", url: "mailto:harshini.2k98@gmail.com", icon: "mail" }
+    { name: "Email", url: "mailto:santhabaisadasivam13@gmail.com", icon: "mail" }
     // Add more anytime:
     // { name: "LeetCode", url: "https://leetcode.com", icon: "code" },
     // { name: "HackerRank", url: "https://hackerrank.com", icon: "terminal" },
